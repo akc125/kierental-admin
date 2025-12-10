@@ -1,0 +1,114 @@
+import React from 'react';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  Paper,
+  TablePagination,
+} from '@mui/material';
+import {
+  VisibilityIconButton,
+  EditIconButton,
+  DeleteIconButton,
+} from '../icon';
+
+const useStyles = {
+  paper: {
+    width: '97%',
+    overflow: 'hidden',
+    marginLeft: '7px',
+  },
+  tableHead: {
+    backgroundColor: 'grey.300',
+  },
+  tableCellHead: {
+    padding: '3px',
+    paddingRight: '70px',
+    color: 'black',
+  },
+  tableCellBody: {
+    padding: '3px',
+    paddingLeft: '3px',
+    color: 'black',
+  },
+  actionsCell: {
+    padding: '3px',
+    display: 'flex',
+    gap: '10px',
+    justifyContent: 'center',
+  },
+  actionsHeader: {
+    padding: '3px',
+    paddingLeft: '30px',
+    display: 'flex',
+    justifyContent: 'center',
+    color: 'black',
+  },
+};
+
+const ReportTable = ({
+  page,
+  rowsPerPage,
+  handleChangePage,
+  handleChangeRowsPerPage,
+  filteredRows,
+}) => {
+  return (
+    <Paper sx={useStyles.paper}>
+      <TableContainer>
+        <Table aria-label="report table">
+          <TableHead sx={useStyles.tableHead}>
+            <TableRow>
+              <TableCell sx={useStyles.tableCellHead}>No</TableCell>
+              <TableCell sx={useStyles.tableCellHead}>Name</TableCell>
+              <TableCell sx={useStyles.tableCellHead}>
+                Unit Rental Rate (Hourly)
+              </TableCell>
+              <TableCell sx={useStyles.tableCellHead}>Quantity</TableCell>
+              <TableCell sx={useStyles.actionsHeader}>Actions</TableCell>
+            </TableRow>
+          </TableHead>
+          <TableBody>
+            {filteredRows
+              .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
+              .map((row, index) => (
+                <TableRow key={row.id}>
+                  <TableCell sx={useStyles.tableCellBody}>
+                    {String(page * rowsPerPage + index + 1).padStart(2, '0')}
+                  </TableCell>
+                  <TableCell sx={useStyles.tableCellBody}>{row.name}</TableCell>
+                  <TableCell sx={useStyles.tableCellBody}>
+                    {row.unitrate}
+                  </TableCell>
+                  <TableCell sx={useStyles.tableCellBody}>
+                    {row.quantity}
+                  </TableCell>
+                  <TableCell sx={useStyles.actionsCell}>
+                    <VisibilityIconButton />
+                    <EditIconButton />
+                   <DeleteIconButton />
+                  </TableCell>
+                </TableRow>
+              ))}
+          </TableBody>
+        </Table>
+      </TableContainer>
+      <TablePagination
+        component="div"
+        count={filteredRows.length}
+        page={page}
+        onPageChange={handleChangePage}
+        rowsPerPage={rowsPerPage}
+        onRowsPerPageChange={handleChangeRowsPerPage}
+        rowsPerPageOptions={[5, 10, 25]}
+      />
+    </Paper>
+  );
+};
+
+export { VisibilityIconButton, EditIconButton, DeleteIconButton };
+
+export default ReportTable;

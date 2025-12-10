@@ -1,0 +1,41 @@
+/* App.css */
+
+/* Style for Header Box */
+.headerBox {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding-top: 8px;
+  margin-bottom: 16px;
+}
+
+/* Style for TextField Box */
+.textFieldBox {
+  width: 100%;
+  margin-top: 25px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+}
+
+/* Style for Buttons Box */
+.buttonsBox {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+/* Style for Title Typography */
+.titleTypography {
+  margin: 0;
+  text-align: center;
+  flex-grow: 1;
+  color: black;
+}
+
+/* Style for Styled Divider */
+.styledDivider {
+  width: 105%;
+}
